@@ -16,7 +16,7 @@ WITH date_range AS (
     FROM olist_orders_dataset
 ),
 
-olistcalender AS (
+olistcalendar AS (
 
     -- Anchor Member
     SELECT
@@ -30,7 +30,7 @@ olistcalender AS (
     SELECT
         DATEADD(MONTH, 1, month_start),
         end_month
-    FROM olistcalender
+    FROM olistcalendar
     WHERE month_start < end_month
 )
 
@@ -38,6 +38,6 @@ SELECT
     month_start,
     YEAR(month_start) AS order_year,
     MONTH(month_start) AS order_month
-FROM olistcalender
+FROM olistcalendar
 ORDER BY month_start
 OPTION (MAXRECURSION 0);
